@@ -13,6 +13,10 @@
 
 열린국회정보 인증키가 있으면 저장소의 Settings → Secrets and variables → Actions에 `ASSEMBLY_API_KEY`로 등록합니다. 파일에는 적지 않습니다.
 
+## 대학생 총회 자료
+
+`universities.js`는 언론 보도를 학교별로 확인해 손으로 정리한 자료이며 **자동으로 갱신되지 않습니다.** 총회마다 출처 링크가 있습니다. 확인된 일정이 없는 학교는 참여 여부를 판단하지 않고 작은 점으로만 표시합니다.
+
 ## 자료 출처와 이용 조건
 
 | 자료 | 출처 | 조건 |
@@ -21,6 +25,8 @@
 | 공동발의자 명단 | [의안정보시스템](https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_ADB4D5A011E64ABD97922FD2700F9B) | 2026년 12월 28일 확인 |
 | 행정동 경계 | 통계청 SGIS, [admdongkor](https://github.com/vuski/admdongkor) | 공공누리 제1유형, CC BY 4.0 |
 | 선거구역 | [위키백과](https://ko.wikipedia.org/wiki/대한민국의_국회의원_선거구_목록) | CC BY-SA 4.0 |
+| 대학 재학생 수 | [교육부 대학알리미 재적 학생 현황](https://www.data.go.kr/data/15164558/fileData.do) | 공공누리 제1유형 |
+| 대학 위치 | 위키데이터, © OpenStreetMap 기여자 | CC0, ODbL |
 | 북한 윤곽 | Natural Earth | 퍼블릭 도메인 |
 
 `districts.js`는 위 경계와 선거구역 자료를 합치고 단순화한 가공물입니다. 법적 경계 확인에는 쓸 수 없습니다.
