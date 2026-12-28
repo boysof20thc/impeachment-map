@@ -1,4 +1,4 @@
-window.MEMBERS={"asOf": "2026-12-28", "goneSponsors": {}, "members": [{"id": "T2T8225E", "n": "강경숙", "h": "姜景淑", "p": "조국혁신당", "o": "비례대표", "l": false, "r": "초선", "c": "교육위원회, 예산결산특별위원회", "u": "https://www.assembly.go.kr/members/22nd/KANGKYUNGSOOK", "s": 1},
+window.MEMBERS={"asOf": "2026-12-29", "goneSponsors": {}, "members": [{"id": "T2T8225E", "n": "강경숙", "h": "姜景淑", "p": "조국혁신당", "o": "비례대표", "l": false, "r": "초선", "c": "교육위원회, 예산결산특별위원회", "u": "https://www.assembly.go.kr/members/22nd/KANGKYUNGSOOK", "s": 1},
 {"id": "L2I9861C", "n": "강대식", "h": "姜大植", "p": "국민의힘", "o": "대구 동구군위군을", "l": true, "r": "재선", "c": "국토교통위원회, 예산결산특별위원회, 지방주도성장을 위한 초광역권전략산업특구 특별위원회", "u": "https://www.assembly.go.kr/members/22nd/KANGDAESIK", "s": 0},
 {"id": "8P37634C", "n": "강득구", "h": "姜得求", "p": "더불어민주당", "o": "경기 안양시만안구", "l": true, "r": "재선", "c": "국토교통위원회", "u": "https://www.assembly.go.kr/members/22nd/KANGDEUKGU", "s": 1},
 {"id": "9901388T", "n": "강명구", "h": "姜明求", "p": "국민의힘", "o": "경북 구미시을", "l": true, "r": "초선", "c": "행정안전위원회", "u": "https://www.assembly.go.kr/members/22nd/KANGMYOUNGGU", "s": 0},
