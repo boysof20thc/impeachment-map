@@ -4,11 +4,12 @@
 
 - 탄핵 표결은 무기명 투표였습니다. 이 지도는 찬반이 아니라 **공동발의 여부**를 표시합니다.
 - 발언 기록은 공식 자료에서 받은 최근 일부이며 전체 발언이 아닙니다.
+- 활동 성향은 대표발의 법안을 같은 규칙으로 나눈 비중입니다. 의원의 의도를 판단하지 않습니다. 규칙은 `update_profile.py`에 있습니다.
 - 잘못된 정보는 Issues에 근거 링크와 함께 알려 주세요.
 
 ## 자동 갱신
 
-매일 오전 6시 17분(한국 시간) 무렵 GitHub Actions가 의원 명부와 발언 기록을 받아 사이트를 다시 올립니다. 받은 자료가 비정상이면 중단하고 기존 사이트를 유지합니다.
+매일 오전 6시 17분(한국 시간) 무렵 GitHub Actions가 의원 명부, 발언 기록, 대표발의 법안을 받아 사이트를 다시 올립니다. 받은 자료가 비정상이면 중단하고 기존 사이트를 유지합니다.
 
 열린국회정보 인증키가 있으면 저장소의 Settings → Secrets and variables → Actions에 `ASSEMBLY_API_KEY`로 등록합니다. 파일에는 적지 않습니다.
 
@@ -16,7 +17,7 @@
 
 | 자료 | 출처 | 조건 |
 |---|---|---|
-| 의원 명부, 발언영상, 회의록 | [열린국회정보](https://open.assembly.go.kr) | 출처표시 |
+| 의원 명부, 발언영상, 회의록, 발의법률안 | [열린국회정보](https://open.assembly.go.kr) | 출처표시 |
 | 공동발의자 명단 | [의안정보시스템](https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_ADB4D5A011E64ABD97922FD2700F9B) | 2026년 12월 28일 확인 |
 | 행정동 경계 | 통계청 SGIS, [admdongkor](https://github.com/vuski/admdongkor) | 공공누리 제1유형, CC BY 4.0 |
 | 선거구역 | [위키백과](https://ko.wikipedia.org/wiki/대한민국의_국회의원_선거구_목록) | CC BY-SA 4.0 |

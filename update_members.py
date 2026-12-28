@@ -2,7 +2,7 @@
 """열린국회정보 의원 명부로 members.js를 갱신합니다.
 인증키가 필요 없습니다.  실행: python3 update_members.py
 """
-import datetime, json, pathlib, sys, urllib.parse, urllib.request
+import datetime, json, pathlib, sys, time, urllib.parse, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROSTER = "https://open.assembly.go.kr/portal/assm/search/searchAssmMemberSch.do"
@@ -11,8 +11,14 @@ ROSTER = "https://open.assembly.go.kr/portal/assm/search/searchAssmMemberSch.do"
 def get(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data else None
     req = urllib.request.Request(url, body, {"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read().decode("utf-8", "replace")
+    for wait in (15, 45, 90, 0):  # 국회 서버가 가끔 응답하지 않아 다시 시도한다
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except OSError:
+            if not wait:
+                raise
+            time.sleep(wait)
 
 
 def main():
