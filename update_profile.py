@@ -32,6 +32,20 @@ BY_COMMITTEE = [
 ]
 
 
+# 생활 현안과 사법 현안. 법률안 이름에 아래 낱말이 있으면 센다. 한 법안이 여러 현안에 들어갈 수 있다.
+ISSUES = [
+    ("물가·세금", r"소득세|부가가치세|종합부동산세|상속세|법인세|개별소비세|교통ㆍ에너지ㆍ환경세|조세특례|지방세|관세법|물가|농수산물 유통|석유 및 석유대체연료|서민의 금융생활|이자제한|대부업"),
+    ("집·전월세", r"주택|임대차|전세사기|부동산|주거|공인중개사|노후계획도시|빈집"),
+    ("일자리·노동", r"근로|노동|고용|산업안전|산업재해|최저임금|중대재해|임금채권|직업능력|직업안정|퇴직급여"),
+    ("연금·의료·돌봄", r"국민연금|기초연금|건강보험|의료|간호|약사법|노인|장기요양|장애인|돌봄|치매|국민기초생활|사회서비스|긴급복지"),
+    ("아이·교육·청년", r"아동|영유아|유아교육|저출산|모자보건|초ㆍ중등교육|고등교육|교육기본|지방교육|학교|학자금|청년|청소년|한부모"),
+    ("범죄 피해·안전", r"스토킹|성폭력|성범죄|가정폭력|전기통신금융사기|범죄피해|재난|소방|도로교통법|마약|학대|실종|교통안전|화재"),
+    ("소상공인·지역·농어촌", r"소상공인|자영업|중소기업|전통시장|지역사랑상품권|가맹사업|대리점|인구감소|지방자치분권|균형발전|농업|농어|농지|농촌|축산|수산업|어업|양곡|어촌"),
+    ("사법·수사", r"법원|헌법재판소|형사소송법|검찰|공소청|중대범죄수사청|^형법|고위공직자범죄수사처|특별검사|변호사법|법관|민사소송법"),
+]
+ISSUES = [(n, re.compile(p)) for n, p in ISSUES]
+
+
 def classify(name, committee):
     if POLITICS.search(name) and not NOT_POLITICS.search(name):
         return 3
@@ -122,7 +136,7 @@ def main():
     for b in bills:
         if b["소관위원회"]:
             usual[law_name(b["법률안명"])][b["소관위원회"]] += 1
-    prof = {m["id"]: {"n": 0, "c": [0] * 4, "u": 0, "x": 0, "xn": 0, "e": [[], [], [], []], "k": 0, "s": 0, "v": Counter()} for m in members}
+    prof = {m["id"]: {"n": 0, "c": [0] * 4, "u": 0, "x": 0, "xn": 0, "e": [[], [], [], []], "k": 0, "s": 0, "v": Counter(), "i": [[0, []] for _ in ISSUES]} for m in members}
     whole = Counter()
     for b in sorted(bills, key=lambda b: b["제안일"], reverse=True):
         law = law_name(b["법률안명"])
@@ -136,6 +150,11 @@ def main():
                 continue
             p = prof[m["id"]]
             p["n"] += 1
+            for (_, pat), slot in zip(ISSUES, p["i"]):
+                if pat.search(b["법률안명"]):
+                    slot[0] += 1
+                    if len(slot[1]) < 2 and law not in [e[0] for e in slot[1]]:
+                        slot[1].append([law, b["제안일"], b["의안번호"]])
             if cat is None:
                 p["u"] += 1
             else:
@@ -168,12 +187,15 @@ def main():
     quart = {"c": [q([share(p, c) for p in enough]) for c in range(4)],
              "x": q([100 * p["x"] / p["xn"] for p in enough if p["xn"] >= MIN_BILLS])}
     twins = {m["id"] for m in members if count[m["n"]] > 1}
-    out = {"asOf": datetime.date.today().isoformat(), "cats": CATS, "min": MIN_BILLS, "q": quart,
+    out = {"asOf": datetime.date.today().isoformat(), "cats": CATS, "issues": [n for n, _ in ISSUES], "min": MIN_BILLS, "q": quart,
            "total": {"bills": len(bills), "speeches": len(seen), "used": len(enough)},
            "by": {i: {**p, "v": p["v"].most_common(4)} for i, p in prof.items() if i not in twins}}
     (HERE / "profile.js").write_text("window.PROFILE=" + json.dumps(out, ensure_ascii=False).replace('}, "', '},\n"') + ";\n", "utf-8")
     print(f"법안 {len(bills)}건(분류 {[whole[i] for i in range(4)]}, 미분류 {whole[None]}) · 발언 {len(seen)}건 · 성향 계산 {len(enough)}/{len(members)}명")
     print("사분위", quart)
+    for k, (n, _) in enumerate(ISSUES):
+        L = [p["i"][k][0] for p in prof.values()]
+        print(n, "합계", sum(L), "사분위", q(L), "최대", max(L))
 
 
 if __name__ == "__main__":
