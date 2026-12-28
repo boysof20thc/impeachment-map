@@ -45,6 +45,7 @@ dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin:14px 0}dt{co
 .big{font-size:44px;font-weight:700;line-height:1.1;letter-spacing:-.02em;margin:4px 0 6px}.mt{height:14px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px}.mt i{display:block;height:100%;background:var(--u);border-radius:0 4px 4px 0}.st{margin:16px 0}.st p{margin:0}
 .tl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}.tl div{border:1px solid var(--line);border-radius:6px;padding:10px 12px}.tl b{display:block;font-size:26px;line-height:1.2}
 .ub{display:grid;grid-template-columns:7.2em 1fr 8.4em;gap:8px;align-items:center;width:100%;border:0;border-radius:4px;padding:0 4px;text-align:left;font-size:14px;line-height:1.3;background:none}.ub:hover{background:var(--line)}.ub i{display:block;height:12px;background:var(--u);border-radius:0 4px 4px 0;min-width:2px}.ub span:last-child{text-align:right}.ub small{color:var(--sub);font-size:13px}
+.go{display:block;width:100%;background:var(--u);color:var(--bg);border:0;font-weight:700;margin:14px 0 0}.how{list-style:none;margin:0 0 18px;padding:0}.how li{padding:12px 0;border-bottom:1px solid var(--line)}.how b{display:block}.how p{margin:2px 0 0}.how a,.nt a{color:inherit}.how button{margin-top:8px;font-size:14px}#how{scroll-margin-top:16px}
 .ch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.ch button{font-size:14px;border-color:var(--u)}#ucard{margin-top:18px;padding-top:18px;border-top:2px solid var(--ink)}#uq{width:100%;font-size:16px;margin-top:16px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:6px}
 .list button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:6px 10px;line-height:1.3}.list small{color:var(--sub);font-size:13px}
@@ -210,8 +211,9 @@ function ustat(u){return u.t==='h'?(u.j?`${u.j}와 공동 총회`:u.v?`${num(u.v
 function upick(u,move){document.querySelectorAll('#dots .on').forEach(c=>c.classList.remove('on'));document.querySelector(`#dots [data-u="${UL.indexOf(u)}"]`).classList.add('on');
  const row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`,o=u.v&&u.f!=null?u.v-u.f:0,full=u.v&&u.g!=null&&u.a!=null;
  $('ucard').innerHTML=`<h2 style="font-size:28px;margin:0;line-height:1.25">${esc(u.n)}</h2><p>${esc(ustat(u))}</p><dl>${u.t==='h'&&!u.j?row('총회',md(u.d)):''}
- ${u.v?row('참여',`<b>${num(u.v)}명</b>${u.e&&!u.c?` (재학생의 ${(100*u.v/u.e).toFixed(1)}%)`:''}`)+row('규탄 안건',`찬성 ${num(u.f)}${full?`, 반대 ${num(u.g)}, 기권 ${num(u.a)}${u.i?`, 무효 ${num(u.i)}`:''}`:o?`, 그 외 ${num(o)}`:''}`):''}
+ ${u.v?row('참여',`<b>${num(u.v)}명</b>${u.e&&!u.c?` (재학생의 ${(100*u.v/u.e).toFixed(1)}%)`:''}`)+row('규탄 안건',`찬성 ${num(u.f)}${full?`, 반대 ${num(u.g)}, 기권 ${num(u.a)}${u.i?`, 무효 ${num(u.i)}`:''}`:(u.g!=null?`, 반대 ${num(u.g)}`:'')+(o-(u.g||0)>0?`, 그 외 ${num(o-(u.g||0))}`:'')}`):''}
  ${u.e?row('재학생',`${num(u.e)}명${u.c?' (캠퍼스 합계)':''}`):''}</dl>${u.m?`<p>${esc(u.m)}</p>`:''}
+ ${u.w?`<h2 style="font-size:16px;margin:14px 0 4px">동문·시민 참여</h2><p class="nt">${esc(u.w[0])} <a href="${esc(u.w[1])}" target="_blank" rel="noopener">보도 보기</a></p>`:''}${u.t==='s'?'<p class="s">재학생이 아니라면 총학생회 공지에서 출입과 후원 방침을 먼저 확인하세요.</p>':''}
  ${u.s?`<ul class="ln">${link(u.s,'출처 보기',esc(new URL(u.s).hostname.replace(/^(www|m)\./,'')))}</ul>`:'<p class="s">보도나 공고에서 확인한 일정이 없다는 뜻입니다. 알고 계신 일정이 있으면 근거 링크와 함께 알려 주세요.</p>'}`;
  if(move){const s=u.t?170:120;fit([u.x-s,u.y-s,u.x+s,u.y+s])}
  $('ucard').scrollIntoView({block:'nearest'})}
@@ -220,6 +222,7 @@ if(UN){$('uasof').textContent=`${md(UN.asOf.slice(0,10))} ${UN.asOf.slice(11)}`;
  stu=L=>[...new Set(L.flatMap(u=>u.k))].reduce((a,i)=>a+UN.enr[i],0),own=stu(V),reach=stu([...H,...S]);
  $('dots').innerHTML=UL.map((u,i)=>[u,i]).sort((a,b)=>({h:2,s:1}[a[0].t]||0)-({h:2,s:1}[b[0].t]||0)||(b[0].v||0)-(a[0].v||0)).map(([u,i])=>`<circle class="u ${u.t||'o'}" data-u="${i}" data-r="${u.v?5+Math.sqrt(u.v)/7:u.t?6.5:3.2}" cx="${u.x}" cy="${u.y}" ${u.t?'tabindex="0" role="button"':''} aria-label="${esc(u.n+' '+ustat(u))}"/>`).join('');
  const meter=(p,t,n)=>`<div class="st"><p><b>${p.toFixed(1)}%</b> ${t}</p><div class="mt"><i style="width:${p}%"></i></div><p class="s">${n}</p></div>`;
+ const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
  const ub=u=>`<button class="ub" data-u="${UL.indexOf(u)}"><span>${esc(u.n)}</span><span><i style="width:${100*u.v/V[0].v}%"></i></span><span>${num(u.v)}명${u.c||!u.e?'':` <small>${(100*u.v/u.e).toFixed(1)}%</small>`}</span></button>`;
  const days=[...new Set(S.map(u=>u.d))].sort(),chips=d=>`<p style="margin:0 0 6px"><b>${md(d)}</b> <span class="s">${S.filter(u=>u.d===d).length}곳${past({d})?', 결과 확인 중':''}</span></p><div class="ch">${S.filter(u=>u.d===d).map(u=>`<button data-u="${UL.indexOf(u)}">${esc(u.n)}</button>`).join('')}</div>`,next=days.filter(d=>!past({d})),wait=days.filter(d=>past({d}));
  $('vb').innerHTML=`<h1>전국 대학 학생총회에 모인 대학생</h1><p class="big">${man(tot)}명</p><p>조희대 대법원장 탄핵소추를 안건으로 연 총회 가운데 표결 인원이 확인된 ${V.length}건의 참여자를 더했습니다.</p>
@@ -228,14 +231,29 @@ if(UN){$('uasof').textContent=`${md(UN.asOf.slice(0,10))} ${UN.asOf.slice(11)}`;
  ${meter(100*tot/UN.base,'전국 대학 재학생 중 참여',`${man(UN.base)}명 중 ${man(tot)}명`)}
  ${meter(100*reach/UN.base,'총회를 열었거나 소집한 대학의 재학생 비중',`${man(UN.base)}명 중 ${man(reach)}명이 다니는 대학입니다. 참여 인원이 아닙니다.`)}
  <p>참여자 가운데 ${man(yes)}명(${(100*yes/tot).toFixed(1)}%)이 규탄 결의나 입장문에 찬성했습니다. 반대하거나 기권한 학생 ${man(tot-yes)}명도 함께 자리했습니다. 무효표도 포함한 수입니다.</p>
- <label for="uq" class="s">우리 학교 찾기</label><input id="uq" type="search" list="ul" placeholder="대학 이름" autocomplete="off" style="margin-top:4px"><datalist id="ul">${UL.map(u=>`<option value="${esc(u.n)}">`).join('')}</datalist>
+ <button class="go" data-how>동문·시민이 함께하는 방법</button>
+ <label for="uq" class="s" style="display:block;margin-top:16px">우리 학교 찾기</label><input id="uq" type="search" list="ul" placeholder="대학 이름" autocomplete="off" style="margin-top:4px"><datalist id="ul">${UL.map(u=>`<option value="${esc(u.n)}">`).join('')}</datalist>
  <div id="ucard" aria-live="polite"><h2 style="font-size:20px;margin:0">지도에서 대학을 눌러 보세요</h2><p class="s">총회 날짜와 참여 인원, 표결 결과, 출처가 나옵니다.</p></div>
  ${next.length?`<h2>곧 총회를 여는 대학</h2>${next.map(chips).join('')}`:''}
  <h2>총회에 참여한 학생</h2><p class="s">표결 참여 인원과 재학생 대비 비율입니다.</p>${V.slice(0,12).map(ub).join('')}<details><summary>나머지 ${V.length-12}곳 보기</summary>${V.slice(12).map(ub).join('')}</details>
  ${wait.length?`<h2>소집 뒤 결과를 확인하고 있는 대학</h2>${wait.map(chips).join('')}`:''}
+ <h2 id="how" tabindex="-1">동문·시민이 함께하는 방법</h2><p>총회 안건을 표결하는 사람은 그 학교 재학생입니다. 동문과 시민은 아래 방법으로 응원하거나 자신의 의견을 낼 수 있습니다.</p>
+ <h2 style="font-size:16px">동문이라면</h2><ul class="how">
+ <li><b>총학생회 방침부터 확인하기</b><p>후원을 받는 방식이 학교마다 다릅니다. 물품만 받는 곳도, 모두 사양한 곳도 있습니다. 위 ‘우리 학교 찾기’에서 보도된 내용을 볼 수 있습니다.</p>${UL.filter(u=>u.w).map(u=>`<button data-u="${UL.indexOf(u)}" style="margin-right:6px">${esc(u.n)}</button>`).join('')}</li>
+ <li><b>재학생의 밥값과 교통비 보태기</b><p>학교 앞 식당이나 카페에 미리 계산해 두거나, 재학생과 일대일로 이어 귀갓길 교통비를 보낸 동문들이 있습니다. ${a('https://m.sedaily.com/article/20130455','선결제 사례')}, ${a('https://news.jkn.co.kr/post/1194802','교통비 지원 사례')}</p></li>
+ <li><b>동문 이름으로 의견 내기</b><p>이화여대와 숙명여대에서는 졸업생들이 공동성명과 시국선언에 이름을 올렸습니다. 두 서명은 끝났습니다. 다른 학교는 동문회나 졸업생 모임의 공지를 확인하세요. ${a('https://m.news.nate.com/view/20261227n12276','이화여대')}, ${a('https://fnnews.com/news/202612282040068065','숙명여대')}</p></li></ul>
+ <h2 style="font-size:16px">누구나</h2><ul class="how">
+ <li><b>우리 지역구 의원에게 의견 전하기</b><p>지도에서 지역구를 누르면 의원의 공동발의 여부, 활동 성향, 국회 공식 페이지를 볼 수 있습니다.</p><button data-go="a">의원 지도로 가기</button></li>
+ <li><b>국회에 청원하기</b><p>청원서를 올리고 30일 안에 100명이 찬성하면 요건 검토를 거쳐 공개됩니다. 공개 뒤 30일 안에 5만 명이 동의하면 국회에 접수됩니다. 이미 공개된 청원에 동의할 수도 있습니다. ${a('https://petitions.assembly.go.kr/','국민동의청원')}, ${a('https://www.nepla.ai/law/'+encodeURIComponent('국회청원심사규칙'),'심사 규칙')}</p></li>
+ <li><b>헌법재판소 심판 지켜보기</b><p>첫 변론준비기일은 12월 29일 오후 3시입니다. 이날 방청 신청은 28일 오후 5시에 끝났습니다. 다음 기일과 방청 신청은 헌법재판소 누리집에서 확인하세요. 사건번호는 2026헌나1입니다. ${a('https://www.ccourt.go.kr/','헌법재판소')}, ${a('https://ecourt.ccourt.go.kr/','사건 검색')}</p></li>
+ <li><b>모임과 서명에 참여하기</b><p>탄핵소추를 규탄하는 총학생회 공동행동은 12월 31일 후속 일정을 발표할 예정입니다. 파면을 촉구하는 대학생 모임도 기자회견과 서명운동을 하고 있습니다. 참여 대상과 장소는 주최 측 공지에서 확인하세요. ${a('https://supple.kr/news/cmy72gp8ljuu2z2y9cmh93t25','공동행동 보도')}, ${a('https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294695','파면 촉구 모임 보도')}</p></li>
+ <li><b>빠진 총회 소식 알리기</b><p>새 일정이나 틀린 숫자를 공고·기사 링크와 함께 알려 주시면 확인해 반영합니다.${$('fix').hidden?'':' '+a($('fixa').href,'제보하기')}</p></li></ul>
+ <h2 style="font-size:16px">돈을 보내거나 모으기 전에</h2><ul class="how">
+ <li><b>받는 사람을 확인하세요</b><p>총학생회 공식 계정의 공지인지, 쓴 내역을 공개하는지 살펴보세요. 이 사이트는 후원금을 받지 않고 계좌도 안내하지 않습니다.</p></li>
+ <li><b>1천만원 이상 모으려면 먼저 등록해야 합니다</b><p>불특정 다수에게 기부금품을 1천만원 이상 모집할 때는 시·도나 행정안전부에 등록해야 합니다. 동창회 회비처럼 예외도 있어, 해당 여부는 관할 시·도에 물어보는 것이 안전합니다. ${a('https://www.nepla.ai/law/'+encodeURIComponent('기부금품의 모집 및 사용에 관한 법률 시행령'),'기부금품법 시행령')}</p></li></ul>
  <h2>숫자를 읽을 때</h2><p>총회는 의견을 나누는 여러 방법 가운데 하나입니다. 학교마다 방학 일정, 회칙, 개회에 필요한 인원이 다르고, 시국선언이나 온라인 설문으로 뜻을 모은 곳도 있습니다. 총회가 없거나 참석하지 않았다는 사실로 학생들의 생각을 알 수는 없습니다.</p>
  <p class="s">실시간 진행 상황은 <a href="https://siguk-today.com/assembly/" target="_blank" rel="noopener" style="color:inherit">시국 투데이 학생총회 현황</a>에서 볼 수 있습니다.</p>`;
- $('vb').addEventListener('click',e=>{const b=e.target.closest('button[data-u]');if(b)upick(UL[b.dataset.u],1)});
+ $('vb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u)upick(UL[b.dataset.u],1);else if('how'in b.dataset){$('how').scrollIntoView({block:'start'});$('how').focus({preventScroll:true})}else if(b.dataset.go)document.querySelector('#mode [data-k=a]').click(),scrollTo(0,0)});
  $('uq').addEventListener('input',()=>{const q=key($('uq').value).replace(/대학교$/,'대'),hit=UL.filter(u=>key(u.n)===q)[0]||(q.length>1&&UL.filter(u=>key(u.n).includes(q)).length===1?UL.find(u=>key(u.n).includes(q)):0);if(hit)upick(hit,1)})}
 paint();filter();show();sizeRO.observe(svg);
 }
