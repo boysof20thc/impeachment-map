@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>대법원장 탄핵소추 발의 지도</title>
+<meta name="claude:search" content="조희대 대법원장 탄핵소추안을 공동발의한 국회의원을 지역구 지도에 정당 색으로 표시한 페이지입니다. 선거구를 누르거나 이름을 검색하면 의원의 정당, 위원회, 공동발의 여부와 최근 국회 발언의 영상·회의록 링크가 나옵니다. 비례대표는 별도 목록으로 보여 줍니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#101c23);--sea:light-dark(#c9e4ec,#0a151b);--ink:light-dark(#13242e,#e9f0f2);--sub:light-dark(#4b5c66,#a3b4bc);--line:light-dark(#cfd8da,#2b3c45);--nk:light-dark(#e4e6df,#1d2b33);--gap:light-dark(#fff,#101c23);--mix:light-dark(#fff,#16252d);--focus:light-dark(#13242e,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100vh;min-height:620px}
+#map{position:relative;background:var(--sea);overflow:hidden}
+svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+svg.drag{cursor:grabbing}
+.d{stroke:var(--gap);stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+.d.off{opacity:.13}.d:hover{filter:brightness(1.18)}
+.d:focus{outline:none}.d:focus-visible{stroke:var(--focus);stroke-width:4}
+.sel{fill:none;pointer-events:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke:#fff;stroke-width:7}.sel+.sel{stroke:#13242e;stroke-width:3}
+.nk{fill:var(--nk)}
+.tools{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+button,select,input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 12px}
+button{cursor:pointer}.tools button{width:44px;padding:0;font-size:22px;line-height:1}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#areas{position:absolute;left:12px;right:70px;top:12px;display:flex;flex-wrap:wrap;gap:6px}
+#areas button{min-height:44px;font-size:14px}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:5px;font-size:14px;line-height:1.4;max-width:240px}
+#key{position:absolute;left:12px;bottom:12px;background:var(--bg);border-radius:6px;padding:10px 12px;font-size:14px;line-height:1.5}
+#key div{display:flex;align-items:center;gap:8px}#key i{width:14px;height:14px;border-radius:3px;margin:0 7px}#key{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:2px 16px}#key svg{width:28px;height:16px;cursor:auto;flex:none}
+aside{overflow-y:auto;padding:24px;border-left:1px solid var(--line)}
+h1{font-size:32px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:18px;margin:28px 0 8px}p{margin:0 0 10px}.s{color:var(--sub);font-size:14px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 0}.f input{grid-column:1/-1;font-size:16px}.f select{font-size:16px}
+#card{margin-top:18px;padding-top:18px;border-top:2px solid var(--ink)}
+#card h2{font-size:28px;margin:0;line-height:1.25}#card h2 small{font-size:16px;font-weight:400;color:var(--sub)}
+.p{display:inline-flex;align-items:center;gap:7px}.p i{width:12px;height:12px;border-radius:3px;flex:none}
+dl{display:grid;grid-template-columns:5.5em 1fr;gap:6px 10px;margin:14px 0}dt{color:var(--sub)}dd{margin:0}
+.ln{list-style:none;margin:0;padding:0}.ln a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit}.ln span{display:block;color:var(--sub);font-size:14px}
+.tk,.tk ul{list-style:none;margin:0;padding:0}.tk>li{padding:10px 0;border-bottom:1px solid var(--line)}.tk span{display:block;color:var(--sub);font-size:14px}.tk ul li{padding:6px 0 0 12px}.tk a{color:inherit;display:inline-block;padding:4px 0}.tk small{color:var(--sub);font-size:14px}summary{cursor:pointer;padding:11px 0}details+.s,.tk+.s{margin-top:10px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:6px}
+.list button{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:6px 10px;line-height:1.3}.list small{color:var(--sub);font-size:13px}
+.list button b{display:flex;align-items:center;gap:6px}.list i{width:10px;height:10px;border-radius:3px;flex:none}
+footer{padding:28px 24px 40px;border-top:1px solid var(--line)}footer>div{max-width:1100px;margin:auto}footer a{color:inherit}
+@media(max-width:820px){main{display:block;height:auto}#map{height:68vh;min-height:430px}aside{border:0;padding:20px 16px}h1{font-size:28px}#areas{flex-wrap:nowrap;overflow-x:auto;right:66px}#areas button{flex:none}footer{padding-inline:16px}}
+</style></head><body>
+<main>
+<section id="map" aria-label="선거구 지도">
+<svg id="svg" role="group" aria-label="국회의원 지역구 254곳"><defs id="defs"></defs><g id="g"></g></svg>
+<div id="areas"></div>
+<div class="tools"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zall" aria-label="한반도 전체 보기" style="font-size:14px">전체</button></div>
+<div id="key"></div><div id="tip" hidden></div>
+</section>
+<aside>
+<h1>조희대 대법원장 탄핵소추, 어느 지역구 의원이 발의했나</h1>
+<p id="sum"></p>
+<p class="s">탄핵 표결은 무기명 투표여서 의원별 찬반은 공개되지 않습니다. 이 지도는 표결이 아니라 <b>공동발의 여부</b>를 보여 줍니다.</p>
+<div class="f"><input id="q" type="search" placeholder="의원 이름이나 지역구 검색" aria-label="의원 이름이나 지역구 검색" autocomplete="off">
+<select id="fp" aria-label="정당"></select>
+<select id="fs" aria-label="공동발의 여부"><option value="">발의 여부 전체</option><option value="1">공동발의</option><option value="0">발의하지 않음</option></select></div>
+<div id="card" aria-live="polite"></div>
+<h2 id="lt"></h2><div class="list" id="list"></div>
+</aside></main>
+<footer><div>
+<h2 style="margin-top:0">자료와 읽는 법</h2>
+<p>정당과 지역구는 국회 명부의 <span id="asof"></span> 기준 현재 정보입니다. 발의자는 2026년 12월 9일 제출된 의안번호 2223781의 명단입니다. 발의하지 않은 것이 곧 반대를 뜻하지는 않습니다.</p>
+<p>표결은 12월 10일 찬성 169, 반대 4, 기권 3, 무효 4로 가결됐습니다. 헌법재판소가 심판 중입니다.</p>
+<p>국회 발언은 <span id="spof"></span>에 받은 영상회의록 자료입니다. 국정감사와 소위원회 등 일부 회의는 회의록 PDF 연결이 없습니다. 최근 회의록은 임시 회의록일 수 있습니다.</p>
+<p>선거구 경계는 제22대 총선 구역표에 따라 2024년 4월 행정동 경계를 합친 뒤 단순화한 것으로, 법적 경계 확인용이 아닙니다. 북한 지역은 윤곽만 표시했습니다.</p>
+<p id="fix" hidden>잘못된 정보를 발견하셨다면 <a id="fixa" target="_blank" rel="noopener">정정 요청</a>을 남겨 주세요.</p>
+<p class="s">출처: <a href="https://open.assembly.go.kr/portal/assm/search/memberSchPage.do">열린국회정보 의원 명부</a>, <a href="https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/O3VTTM0010223D15681">영상회의록(발언영상)</a>, <a href="https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OR137O001023MZ19321">회의록</a> · <a href="https://likms.assembly.go.kr/bill/bi/billDetailPage.do?billId=PRC_ADB4D5A011E64ABD97922FD2700F9B">의안정보시스템</a> · 통계청 SGIS 행정동 경계(공공누리 제1유형), <a href="https://github.com/vuski/admdongkor">admdongkor</a>(CC BY 4.0) 가공 · 선거구역 <a href="https://ko.wikipedia.org/wiki/대한민국의_국회의원_선거구_목록">위키백과</a>(CC BY-SA 4.0) · 북한 윤곽 Natural Earth</p>
+</div></footer>
+<script src="districts.js"></script><script src="members.js"></script><script src="speeches.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL={'더불어민주당':'#1f4fb8','국민의힘':'#e0263a','조국혁신당':'#0a8fd6','진보당':'#a3123a','개혁신당':'#ff7a1a','기본소득당':'#00b5a5','사회민주당':'#f2a900','무소속':'#7d868c'};
+const PS=Object.keys(COL),col=p=>COL[p]||'#7d868c',pid=p=>'h'+PS.indexOf(p);
+const MM=MEMBERS.members,key=s=>s.replace(/[\s·]/g,''),byO={},byId={};
+MM.forEach(m=>{byId[m.id]=m;if(m.l)byO[key(m.o)]=m});
+GEO.districts.forEach(d=>{d.m=byO[d.k];if(d.m)d.m.d=d});
+const twin=n=>MM.filter(m=>m.n===n).length>1,nm=m=>m.n+(twin(m.n)?`(${m.h})`:'');
+const place=m=>m.l?(m.d?(m.d.sd.startsWith('세종')?m.d.nm:m.d.sd.replace('전남광주통합특별시','전남광주')+' '+m.d.nm):m.o):'비례대표';
+$('asof').textContent=MEMBERS.asOf;$('spof').textContent=(window.SPEECHES||{}).asOf||'';
+{const o=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i),p=location.pathname.split('/')[1];if(o&&p){$('fixa').href=`https://github.com/${o[1]}/${p}/issues`;$('fix').hidden=false}}
+const loc=MM.filter(m=>m.l),ls=loc.filter(m=>m.s).length;
+$('sum').textContent=`공동발의자 ${MM.filter(m=>m.s).length}명 가운데 ${ls}명은 지역구, ${MM.filter(m=>m.s&&!m.l).length}명은 비례대표 의원입니다. 현직 지역구 의원 ${loc.length}명 중 ${ls}명이 이름을 올렸습니다.`;
+const stripe=(id,c)=>`<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:color-mix(in srgb,${c} 28%,var(--mix))"/><rect width="2" height="7" fill="${c}"/></pattern>`;
+$('defs').innerHTML=PS.map(p=>stripe(pid(p),col(p))).join('');
+$('g').innerHTML=`<path class="nk" d="${GEO.nk}"/>`+GEO.districts.map((d,i)=>`<path class="d" data-i="${i}" tabindex="0" role="button" aria-label="${esc(d.sd+' '+d.nm+' '+(d.m?nm(d.m)+' '+d.m.p+(d.m.s?' 공동발의':' 발의하지 않음'):'공석'))}" d="${d.d}" style="fill:${!d.m?'var(--mix)':d.m.s?col(d.m.p):`url(#${pid(d.m.p)})`}"/>`).join('')+'<path class="sel"/><path class="sel"/>';
+const P=[...document.querySelectorAll('.d')];
+$('key').innerHTML=`<div><svg viewBox="0 0 28 16"><rect width="28" height="16" rx="3" fill="#5b6a73"/></svg>공동발의</div><div><svg viewBox="0 0 28 16"><defs>${stripe('hk','#5b6a73')}</defs><rect width="28" height="16" rx="3" fill="url(#hk)"/></svg>발의하지 않음</div><div><svg viewBox="0 0 28 16"><rect x=".5" y=".5" width="27" height="15" rx="3" style="fill:var(--mix);stroke:var(--sub)"/></svg>공석</div>`+PS.filter(p=>loc.some(m=>m.p===p)).map(p=>`<div><i style="background:${col(p)}"></i>${esc(p)}</div>`).join('');
+// 지도 이동·확대
+const svg=$('svg');let W=1,H=1,v={x:0,y:0,k:1},base=1;
+const ALL=[189,213,7044,11230];
+const box=t=>GEO.districts.filter(t).reduce((a,{b})=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])],[1e9,1e9,0,0]);
+const AR={'전국':[1500,4600,6000,11230],'수도권':[1900,5650,3500,7050],'서울':box(d=>d.sd=='서울특별시'),'부산':box(d=>d.sd=='부산광역시'),'대구':[3750,7750,4500,8350],'광주':box(d=>d.sd.startsWith('전남광주')&&/^(동구|서구|북구|광산구)/.test(d.nm)),'대전':box(d=>d.sd=='대전광역시'),'제주':box(d=>d.sd.startsWith('제주'))};
+const apply=()=>{$('g').setAttribute('transform',`translate(${v.x} ${v.y}) scale(${v.k})`);PS.forEach(p=>$(pid(p)).setAttribute('patternTransform',`scale(${1/v.k}) rotate(45)`))};
+const fit=([a,b,c,d],pad=.9)=>{const top=66,h=H-top-(innerWidth<=820?$('key').offsetHeight+16:0);v.k=Math.min(W/(c-a),h/(d-b))*pad;v.x=W/2-(a+c)/2*v.k;v.y=top+h/2-(b+d)/2*v.k;apply()};
+const zoom=(f,x=W/2,y=H/2)=>{const k=Math.max(base*.7,Math.min(base*90,v.k*f));v.x=x-(x-v.x)*k/v.k;v.y=y-(y-v.y)*k/v.k;v.k=k;apply()};
+let first=true;
+const sizeRO=new ResizeObserver(()=>{const r=svg.getBoundingClientRect();if(!r.width)return;const cx=(W/2-v.x)/v.k,cy=(H/2-v.y)/v.k;W=r.width;H=r.height;base=Math.min(W/6855,H/11017);if(first){first=false;fit(AR['전국']);route()}else{v.x=W/2-cx*v.k;v.y=H/2-cy*v.k;apply()}});
+$('areas').innerHTML=Object.keys(AR).map(a=>`<button data-a="${a}">${a}</button>`).join('');
+$('areas').onclick=e=>{const a=e.target.dataset.a;if(a)fit(AR[a])};
+$('zin').onclick=()=>zoom(1.6);$('zout').onclick=()=>zoom(1/1.6);$('zall').onclick=()=>fit(ALL);
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0022),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pt=new Map();let moved=0;
+svg.addEventListener('pointerdown',e=>{if(!pt.size)moved=0;pt.set(e.pointerId,[e.clientX,e.clientY])});
+addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY],r=svg.getBoundingClientRect();moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);
+ if(pt.size===2){const q=[...pt].find(([i])=>i!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(n[0]-q[0],n[1]-q[1]);if(d0)zoom(d1/d0,(n[0]+q[0])/2-r.left,(n[1]+q[1])/2-r.top)}
+ else if(moved>5){svg.classList.add('drag');$('tip').hidden=true;v.x+=n[0]-o[0];v.y+=n[1]-o[1];apply()}
+ pt.set(e.pointerId,n)});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{pt.delete(e.pointerId);svg.classList.remove('drag')});
+svg.addEventListener('click',e=>{const p=e.target.closest('.d');if(p&&moved<=5)pick(GEO.districts[p.dataset.i])});
+svg.addEventListener('keydown',e=>{const p=e.target.closest('.d');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(GEO.districts[p.dataset.i])}});
+svg.addEventListener('pointermove',e=>{const p=e.target.closest('.d'),t=$('tip');if(!p||e.pointerType!=='mouse'||pt.size){t.hidden=true;return}const d=GEO.districts[p.dataset.i];t.textContent=`${d.nm} · ${d.m?nm(d.m)+' · '+d.m.p+' · '+(d.m.s?'공동발의':'발의하지 않음'):'공석'}`;t.hidden=false;const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;t.style.left=Math.max(4,Math.min(x+14,W-t.offsetWidth-6))+'px';t.style.top=(y+20+t.offsetHeight>H?y-t.offsetHeight-10:y+18)+'px'});
+svg.addEventListener('pointerleave',()=>$('tip').hidden=true);
+// 의원 정보
+const link=(u,t,s)=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${t}<span>${s}</span></a></li>`;
+const short=t=>t.replace(/^제\d+회 국회\([^)]*\) 제\S+차 /,'').replace(/^(\d{4})년도 /,'$1 ');
+const SP=(window.SPEECHES||{}).by||{},ok=(u,h)=>u&&(u.startsWith('https://'+h)||u.startsWith('http://'+h));
+const day=d=>d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1년 $2월 $3일');
+function talk(m){const L=SP[m.id]||[];if(!L.length)return'<p class="s">수집된 발언 기록이 없습니다.</p>';
+ const G=[];for(const s of L){const g=G.find(x=>x.d===s.d&&x.t===s.t);g?g.i.push(s):G.push({d:s.d,t:s.t,p:s.p,i:[s]})}
+ const one=g=>`<li><b>${esc(short(g.t))}</b><span>${day(esc(g.d))}${ok(g.p,'record.assembly.go.kr/')?` · <a href="${esc(g.p)}" target="_blank" rel="noopener">회의록 PDF</a>`:''}</span><ul>${g.i.map(s=>`<li><a href="${ok(s.v,'w3.assembly.go.kr/')?esc(s.v):'#'}" target="_blank" rel="noopener">${esc(s.a)} 영상</a> <small>${esc(s.m.replace(/^00:/,''))}</small>${s.w.length?`<span>상대: ${esc(s.w.slice(0,3).join(', '))}${s.w.length>3?' 외':''}</span>`:''}</li>`).join('')}</ul></li>`;
+ return`<ul class="tk">${G.slice(0,3).map(one).join('')}</ul>${G.length>3?`<details><summary>이전 회의 ${G.length-3}건 더 보기</summary><ul class="tk">${G.slice(3).map(one).join('')}</ul></details>`:''}<p class="s">공식 자료에서 받은 최근 일부 기록이며 전체 발언이 아닙니다. 발언 내용은 영상이나 회의록에서 확인하세요.</p>`}
+const news=(m,w)=>'https://search.naver.com/search.naver?where=news&sort=1&query='+encodeURIComponent(`"${m.n} 의원" ${w}`.trim());
+function show(d,m){
+ document.querySelectorAll('.sel').forEach(p=>d?p.setAttribute('d',d.d):p.removeAttribute('d'));
+ if(!m){$('card').innerHTML=d?`<h2>${esc(d.nm)}</h2><p>${esc(d.sd)}</p><p>국회 명부에 현직 의원이 없는 공석입니다.</p>`:`<h2 style="font-size:20px">지도에서 선거구를 눌러 보세요</h2><p class="s">의원의 정당, 공동발의 여부와 최근 국회 발언이 나옵니다.</p>`;return}
+ $('card').innerHTML=`<h2>${esc(m.n)} <small>${esc(m.h)}</small></h2><p><span class="p"><i style="background:${col(m.p)}"></i>${esc(m.p)}</span></p>
+ <dl><dt>지역구</dt><dd>${esc(place(m))}</dd><dt>탄핵소추안</dt><dd><b>${m.s?'공동발의':'발의하지 않음'}</b></dd><dt>당선 횟수</dt><dd>${esc(m.r)}</dd><dt>위원회</dt><dd>${esc(m.c||'명부에 표시 없음')}</dd></dl>
+ <h2 style="font-size:18px;margin-top:18px">최근 국회 발언</h2>${talk(m)}<h2 style="font-size:18px;margin-top:18px">더 찾아보기</h2><ul class="ln">
+ ${m.u?link(m.u,'국회 활동과 회의록','국회 공식 의원 페이지'):''}
+ ${link(news(m,''),'최근 언론 보도','네이버 뉴스 최신순 검색')}
+ ${link(news(m,'조희대 탄핵'),'탄핵 관련 보도','네이버 뉴스 최신순 검색')}</ul>
+ ${twin(m.n)?'<p class="s" style="margin-top:10px">같은 이름의 의원이 두 명입니다. 국회 발언은 소속 위원회로 구분되는 회의만 실었습니다. 뉴스 검색 결과에서 지역구를 꼭 확인하세요.</p>':''}`}
+const hash=h=>{try{history.replaceState(null,'',h)}catch{}};
+function pick(d,m=d.m){show(d,m);hash(m?'#m-'+m.id:location.pathname);if(innerWidth<=820)$('card').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function go(m){pick(m.d||null,m);if(m.d){const[a,b,c,e]=m.d.b,s=Math.max(c-a,e-b,60)*1.6,x=(a+c)/2,y=(b+e)/2;fit([x-s,y-s,x+s,y+s])}}
+function route(){const m=byId[location.hash.slice(3)];if(m)go(m);else show()}
+addEventListener('hashchange',route);
+// 필터와 목록
+const cnt=p=>MM.filter(m=>m.p===p).length;
+$('fp').innerHTML='<option value="">모든 정당</option>'+[...new Set([...PS,...MM.map(m=>m.p)])].filter(cnt).map(p=>`<option value="${esc(p)}">${esc(p)} ${cnt(p)}명</option>`).join('');
+function filter(){const q=key($('q').value),p=$('fp').value,s=$('fs').value,any=q||p||s;
+ const ok=m=>(!p||m.p===p)&&(s===''||m.s==s)&&(!q||key(m.n+' '+m.o+' '+place(m)+' '+(m.d?m.d.sd:'')).includes(q));
+ P.forEach((e,i)=>{const d=GEO.districts[i];e.classList.toggle('off',!!any&&!(d.m?ok(d.m):q&&!p&&!s&&key(d.sd+d.nm).includes(q)))});
+ const L=MM.filter(m=>any?ok(m):!m.l).sort((a,b)=>PS.indexOf(a.p)-PS.indexOf(b.p)||a.n.localeCompare(b.n,'ko'));
+ $('lt').textContent=any?`검색 결과 ${L.length}명`:`비례대표 ${L.length}명`;
+ $('list').innerHTML=L.map(m=>`<button data-m="${esc(m.id)}"><b><i style="background:${col(m.p)}"></i>${esc(nm(m))}</b><small>${esc(any?place(m):m.p)}</small><small>${m.s?'공동발의':'발의 안 함'}</small></button>`).join('')||'<p>조건에 맞는 의원이 없습니다.</p>'}
+for(const i of['q','fp','fs'])$(i).addEventListener('input',filter);
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){go(byId[b.dataset.m]);$('card').scrollIntoView({block:'nearest'})}};
+filter();show();sizeRO.observe(svg);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),I=['q','fp','fs'];h?.snapshot(()=>I.map(i=>$(i).value));h?.ready?.(d=>{if(Array.isArray(d))I.forEach((i,n)=>{$(i).value=d[n]??'';$(i).dispatchEvent(new Event('input'))})})</script>
+</body></html>
